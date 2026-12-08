@@ -1,0 +1,18 @@
+#: table_doi: 10.17182/hepdata.44662.v1/t1
+#: name: Table 1
+#: description: FITS USING THE SODING PARAMETERIZATION.
+
+#: data_file: Table1.yaml
+#: keyword reactions: GAMMA P --> RHO0 P
+#: keyword observables: SIG
+#: keyword plabs: 2.000E+01,7.000E+01
+#: keyword phrases: Exclusive | Integrated Cross Section | Cross Section | Photoproduction
+#: keyword cmenergies: 6.197-9.236
+#: RE,,,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],,,6.197-9.236
+PLAB [GEV],PLAB [GEV] LOW,PLAB [GEV] HIGH,SIG [MUB],error +,error -,"sys,NORMALIZATION UNCERTAINTYRES-DEF(RES=RHO0,BACK=CORRECTED,C=MASS SPECTRA IN THE REGION 0.56 TO 0.92 GEV FITTED WITH TWO EXPRESSION, ROSS-STODOLSKY AND SODING) +","sys,NORMALIZATION UNCERTAINTYRES-DEF(RES=RHO0,BACK=CORRECTED,C=MASS SPECTRA IN THE REGION 0.56 TO 0.92 GEV FITTED WITH TWO EXPRESSION, ROSS-STODOLSKY AND SODING) -"
+45.0,20.0,70.0,9.4,0.1,-0.1,0.1%,-0.1%
+25.0,20.0,30.0,8.5,0.1,-0.1,0.1%,-0.1%
+37.5,30.0,45.0,9.7,0.1,-0.1,0.1%,-0.1%
+57.5,45.0,70.0,5.8,0.1,-0.1,0.1%,-0.1%
+

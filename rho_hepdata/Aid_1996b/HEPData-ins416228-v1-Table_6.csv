@@ -1,0 +1,23 @@
+#: table_doi: 10.17182/hepdata.51967.v1/t6
+#: name: Table 6
+#: description: GAMMA* P cross section.
+
+#: data_file: Table6.yaml
+#: keyword reactions: GAMMA* P --> RHO0 P
+#: keyword observables: SIG
+#: keyword phrases: Exclusive | Psi | J/Psi | Integrated Cross Section | Cross Section | Photoproduction
+#: keyword cmenergies: 0.0
+#: Q**2 [GEV**2],,,8 TO 12 (MEAN=10)
+#: RE,,,GAMMA* P --> RHO0 P
+#: SQRT(S) [GeV],,,0.0
+M(P=3 4) [GEV],M(P=3 4) [GEV] LOW,M(P=3 4) [GEV] HIGH,SIG [PB],stat +,stat -,sys +,sys -
+65.0,40.0,80.0,25.8,3.4,-3.4,3.7,-3.7
+115.0,80.0,140.0,29.4,4.3,-4.3,4.2,-4.2
+
+#: Q**2 [GEV**2],,,12 TO 40 (MEAN=20)
+#: RE,,,GAMMA* P --> RHO0 P
+#: SQRT(S) [GeV],,,0.0
+M(P=3 4) [GEV],M(P=3 4) [GEV] LOW,M(P=3 4) [GEV] HIGH,SIG [PB],stat +,stat -,sys +,sys -
+65.0,40.0,80.0,5.0,0.8,-0.8,0.7,-0.7
+115.0,80.0,140.0,5.0,0.8,-0.8,0.7,-0.7
+

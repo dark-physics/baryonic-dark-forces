@@ -1,0 +1,31 @@
+#: table_doi: 10.17182/hepdata.44700.v1/t3
+#: name: Table 3
+#: description: Additional cross section, SIG, not given in the paper.
+
+#: data_file: Table3.yaml
+#: keyword reactions: E+ P --> E+ RHO0 P | GAMMA P --> RHO0 P
+#: keyword observables: DSIG/DT | SIG
+#: keyword phrases: Exclusive | Integrated Cross Section | Cross Section | Single Differential Cross Section | Photoproduction | Electron production
+#: keyword cmenergies: 0.0
+#: M(P=1_2) [GEV],,,50 TO 100 (MEAN=73)
+#: M(P=3) [GEV],,,0.55 TO 1.2
+#: Q**2 [GEV**2],,,<1
+#: RE,,,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],,,0.0
+ABS(T) [GEV**2],ABS(T) [GEV**2] LOW,ABS(T) [GEV**2] HIGH,SIG [MUB],error +,error -
+0.098,0.073,0.13,2.6,0.2,-0.2
+0.16,0.13,0.2,1.6,0.2,-0.2
+0.25,0.2,0.29,1.0,0.1,-0.1
+0.34,0.29,0.4,0.48,0.09,-0.09
+
+#: M(P=1_2) [GEV],,,50 TO 100 (MEAN=73)
+#: M(P=3) [GEV],,,0.55 TO 1.2
+#: Q**2 [GEV**2],,,<1
+#: RE,,,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],,,0.0
+ABS(T) [GEV**2],ABS(T) [GEV**2] LOW,ABS(T) [GEV**2] HIGH,D(SIG)/DT [MUB/GEV**2],error +,error -
+0.098,0.073,0.13,45.3,3.0,-3.0
+0.16,0.13,0.2,22.2,2.0,-2.0
+0.25,0.2,0.29,10.9,1.3,-1.3
+0.34,0.29,0.4,4.58,0.9,-0.9
+

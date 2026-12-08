@@ -1,0 +1,19 @@
+#: table_doi: 10.17182/hepdata.69930.v1/t6
+#: name: Table 6
+#: description: No description provided.
+#: data_file: Table6.yaml
+#: keyword reactions: GAMMA P --> RHO0 P
+#: keyword observables: DSIG/DT
+#: keyword phrases: Exclusive | Single Differential Cross Section | Photoproduction
+#: keyword cmenergies: 2.991
+#: P [GeV],,,4.3
+#: RE,,,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],,,2.991
+-T [GEV**2],-T [GEV**2] LOW,-T [GEV**2] HIGH,D(SIG)/DT [MB/GEV**2],error +,error -
+0.08299999999999999,0.063,0.103,0.068,0.011,-0.011
+0.128,0.103,0.153,0.0481,0.0079,-0.0079
+0.1765,0.153,0.2,0.0306,0.005,-0.005
+0.252,0.201,0.303,0.0182,0.003,-0.003
+0.352,0.301,0.403,0.0105,0.0021,-0.0021
+0.5509999999999999,0.401,0.701,0.00272,0.00067,-0.00067
+

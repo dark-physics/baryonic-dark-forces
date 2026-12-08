@@ -1,0 +1,23 @@
+#: table_doi: 10.17182/hepdata.44331.v1/t4
+#: name: Table 4
+#: description: Differential T distribution. Statistical errors only.
+
+#: data_file: Table4.yaml
+#: keyword reactions: GAMMA P --> RHO0 P
+#: keyword observables: DSIG/DT
+#: keyword phrases: Exclusive | Single Differential Cross Section | Photoproduction
+#: keyword cmenergies: 0.0
+#: M(P=1_2) [GEV],50 TO 100
+#: RE,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],0.0
+ABS(T) [GEV**2],D(SIG)(DABS(T) [MUB/GEV**2],error +,error -
+0.006,115.54,4.45,-4.45
+0.019,87.7,2.84,-2.84
+0.035,76.95,2.32,-2.32
+0.057,59.23,1.65,-1.65
+0.085,45.19,1.23,-1.23
+0.117,34.15,1.07,-1.07
+0.161,21.21,0.63,-0.63
+0.232,10.27,0.3,-0.3
+0.371,2.87,0.09,-0.09
+

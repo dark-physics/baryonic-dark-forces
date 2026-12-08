@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rho-dipion"
+version = "0.1.0"
+description = "Resonant charged-dipion electroproduction in the collinear equivalent photon approximation"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "numba", "pandas"]
+
+[project.optional-dependencies]
+tutorial = ["jupyter", "matplotlib"]
+
+[tool.setuptools]
+packages = ["rho_dipion"]
+py-modules = ["photoproductionmodel"]

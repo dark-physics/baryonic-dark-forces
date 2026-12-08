@@ -1,0 +1,36 @@
+#: table_doi: 10.17182/hepdata.20740.v1/t1
+#: name: Table 1
+#: description: No description provided.
+#: data_file: Table1.yaml
+#: keyword reactions: GAMMA P --> PHI P | GAMMA P --> RHO0 P
+#: keyword observables: SIG
+#: keyword phrases: Exclusive | Integrated Cross Section | Cross Section | Photoproduction
+#: keyword cmenergies: 8.157-17.188
+#: RE,,,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],,,8.157-17.188
+#: SYS,,,DECAY-BR(BRN=PHI --> K+ K-,BR=46.6 PCT),,,,,,
+P [GEV],P [GEV] LOW,P [GEV] HIGH,SIG [MUB],error +,error -,"sys,ADDITIONAL SYSTEMATIC UNCERTAINTY DUE TO GEOMETRICAL ACCEPTANCE FOR RHO0 +","sys,ADDITIONAL SYSTEMATIC UNCERTAINTY DUE TO GEOMETRICAL ACCEPTANCE FOR RHO0 -","sys,ENERGY INDEPENDENT SYSTEMATIC UNCERTAINTIES +","sys,ENERGY INDEPENDENT SYSTEMATIC UNCERTAINTIES -"
+35.0,30.0,40.0,8.84,0.44,-0.44,5.0%,-5.0%,5.0%,-5.0%
+42.0,30.0,54.0,10.68,0.67,-0.67,5.0%,-5.0%,5.0%,-5.0%
+47.0,40.0,54.0,9.9,0.49,-0.49,5.0%,-5.0%,5.0%,-5.0%
+53.0,46.0,60.0,9.5,0.56,-0.56,5.0%,-5.0%,5.0%,-5.0%
+71.0,60.0,82.0,9.82,0.56,-0.56,5.0%,-5.0%,5.0%,-5.0%
+79.0,68.0,90.0,8.24,0.47,-0.47,5.0%,-5.0%,5.0%,-5.0%
+106.0,90.0,122.0,9.22,0.52,-0.52,5.0%,-5.0%,5.0%,-5.0%
+117.0,100.0,134.0,8.59,0.49,-0.49,5.0%,-5.0%,5.0%,-5.0%
+157.0,134.0,180.0,9.75,0.56,-0.56,5.0%,-5.0%,5.0%,-5.0%
+
+#: RE,,,GAMMA P --> PHI P
+#: SQRT(S) [GeV],,,8.157-17.188
+#: SYS,,,DECAY-BR(BRN=PHI --> K+ K-,BR=46.6 PCT),,,,
+P [GEV],P [GEV] LOW,P [GEV] HIGH,SIG [MUB],error +,error -,"sys,ENERGY INDEPENDENT SYSTEMATIC UNCERTAINTIES +","sys,ENERGY INDEPENDENT SYSTEMATIC UNCERTAINTIES -"
+35.0,30.0,40.0,0.506,0.09,-0.09,5.0%,-5.0%
+42.0,30.0,54.0,0.568,0.091,-0.091,5.0%,-5.0%
+47.0,40.0,54.0,0.546,0.089,-0.089,5.0%,-5.0%
+53.0,46.0,60.0,0.625,0.063,-0.063,5.0%,-5.0%
+71.0,60.0,82.0,0.646,0.065,-0.065,5.0%,-5.0%
+79.0,68.0,90.0,0.648,0.052,-0.052,5.0%,-5.0%
+106.0,90.0,122.0,0.661,0.053,-0.053,5.0%,-5.0%
+117.0,100.0,134.0,0.63,0.101,-0.101,5.0%,-5.0%
+157.0,134.0,180.0,0.74,0.092,-0.092,5.0%,-5.0%
+

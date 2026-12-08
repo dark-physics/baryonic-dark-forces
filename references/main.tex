@@ -1,0 +1,432 @@
+\documentclass[aps,showpacs,tightenlines,preprint,nofootinbib,floatfix]{revtex4-1}
+
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{graphicx,subfigure,hyperref,amsmath,enumerate}
+% \usepackage{aas_macros}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{empheq}
+
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\ba}{\begin{array}}
+\newcommand{\ea}{\end{array}}
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\aem}{\alpha_{\rm em}}
+\newcommand{\ab}{\alpha_{B}}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\Pom}{\mathbb{P}}
+\newcommand{\sigmap}{\sigma^{(+)}}
+\newcommand{\sigmam}{\sigma^{(-)}}
+\newcommand{\sigmapm}{\sigma^{(\pm)}}
+
+\begin{document}
+
+\title{Photo- and electroproduction of new dark forces}
+
+\author{Sean Tulin}
+
+
+\date{\today}
+
+\maketitle
+
+\section{Introduction}
+
+The unknown nature of dark matter has inspired particle physics searches for new particles in many different experiments and observatories.
+It is hypothesized that dark matter may be one species among many making up a so-called ``dark sector,'' the same way electrons, protons, neutrons, photons, and other known particles make up the ``visible sector'' of regular matter and known forces in the Standard Model.
+
+For example, it is possible that there exists new forces within the dark sector (dubbed ``dark forces'') beyond the known four fundamental forces (electromagnetism, gravity, weak and strong nuclear forces). 
+Fundamental forces are mediated by bosonic ``force carrier'' particles, e.g., the photon for electromagnetism, the $W$ and $Z$ bosons for the weak force, etc.
+
+In this work, we hypothesize a new dark force, with a spin-one force carrier particle $X$. Like the $W,Z$ bosons, we assume that the $X$ boson has a nonzero mass $m_X$.
+While there are many works exploring the physics of dark matter interacting through dark forces (e.g. Ref.~\cite{Tulin:2013teo}), in this work we will consider how the $X$ boson can be searched for through its small couplings to visible matter.
+That is, we assume that the $X$ boson is not completely invisible to us, but has some tiny interactions (weaker than the weak force) with the known quarks and leptons of the Standard Model.
+$X$ bosons may be produced in the laboratory via accelerator-based particle experiments, and then they decay after after a small time into Standard Model particles that can be observed in a detector. 
+
+Specifically, we will consider how $X$ bosons can be produced in electron ($e$) and photon ($\gamma$) beam fixed target experiments. For simplicity, we will assume that the target is a proton ($p$). The process is:
+\be
+\gamma p \to X p \, \quad e p \to e X p \, .
+\ee
+In the photon-beam case, the photon four-momentum is $q$ and invariant mass squared is $q^2 = 0$, referred to as a {\it real} photon.
+
+In the electron-beam case, depending on how $X$ interacts with the electron or quarks (making up the proton), $X$ can be emitted by the electron or the proton.
+The former case has been well-studied in the literature (the ``dark photon'' is the most well-known model along these lines), so we will consider the alternative that is less explored: {\it We assume that the $X$ boson has suppressed couplings to the electron (and other charged leptons) compared to its coupling to quarks.} 
+Then, the electron interaction can be replaced by a photon interaction where the invariant mass squared $q^2 \ne 0$, referred to as a {\it virtual} photon $\gamma^*$.
+Thus, both processes are succintly written as
+\be
+\gamma^{(*)} p \to X p  \label{eq:process}
+\ee
+to consider both real and virtual photons.
+
+This process~\eqref{eq:process} is difficult to calculate from first principles due to the nonpertubative nature of the strong interaction which governs the quarks making up the proton. 
+We will follow previous work~\cite{Othman:2023jzx} that used a phenomenological model that divides process into two steps.
+First, we have real and virtual photoproduction of a vector meson $V$
+\be
+\gamma^{(*)} p \to V p  \label{eq:process_V}
+\ee
+where $V$ is one of the known vector mesons (quark-antiquark pairs with spin 1) such as the $\rho^0$, $\omega$, or $\phi$ mesons.
+Second, the vector meson will mix with the $X$ boson, i.e.,
+\be \label{eq:process_X}
+V \to X \; .
+\ee
+This step can be regarded as the quark-antiquark pair annihilating into the $X$ boson state with the same quantum numbers, or a quantum transition through a Hamiltonian that mixes the $V$ and $X$ states.
+
+The advantage of this two-step approach is that while most of the complicated physics is in \eqref{eq:process_V}, this is a purely Standard Model process involving known particles that has been studied experimentally going back many decades. All of the hypothetical new physics involving the $X$ boson is in \eqref{eq:process_X}, which is straightforward to calculate using the principle of {\it vector meson dominance}.
+
+The steps of this project are:
+\begin{enumerate}
+\item \underline{Theoretical model}: Write down all the theoretical formulas for the new physics process \eqref{eq:process} and Standard Model process \eqref{eq:process_V}. This is done in Sec.~\ref{sec:theory} below.
+\item \underline{Data collection}: Download and collect experimental data for the {\it differential cross sections} for the known Standard Model processes
+\be
+\gamma^{(*)} p \to \rho^0 p , \quad 
+\gamma^{(*)} p \to \omega p , \quad 
+\gamma^{(*)} p \to \phi p \, .
+\ee
+The real photon processes $\gamma p \to \omega p, \; \phi p$ have already been considered in Ref.~\cite{Othman:2023jzx}.
+In this project, we are mostly interested $\gamma^{(*)} p \to \rho^0 p$. A good place to start is the \texttt{hepdata.net} database, e.g., \href{https://www.hepdata.net/search/?q=GAMMA+P+--%3E+RHO0+P}{here}.
+\item \underline{Data fitting}: Fit the many unknown parameters entering our phenomenological model for $\gamma^{(*)} p \to V p$ by comparing to the data. This will require running a MCMC simulation.
+\item \underline{New physics}: Calculate the prediction for $\gamma^{(*)} p \to X p$ using the fitted parameters. Make predictions for how future experimental searches can discover or constrain the existence of $X$ bosons.
+\end{enumerate}
+
+Depending on the progress and results, this can be turned into a publication down the line.
+
+
+
+\section{Vector meson photoproduction model}
+\label{sec:theory}
+
+Here are formulas needed to perform our fits for the purely Standard Model processes. These formulas are obtained in Ref.~\cite{Othman:2023jzx}.
+
+First, let's discuss kinematic variables for the process
+\be
+\gamma^{(*)}(q)\;  p(p) \to V(q') \; p(p')  \label{eq:process_V2}
+\ee
+Here, the variables in parentheses label the four-momenta for each particle, subject to energy and momentum conservation $p+q = p' + q'$.
+The center-of-mass energy is denoted by $W$ and is defined by
+\be
+W^2 = s = (p + q)^2 \; ,
+\ee
+where $s$ is another variable often used for the squared center-of-mass energy.
+We also have another kinematic variable $t = (q - q')^2$.
+Lastly, for the virtual photon case, the variable $q^2$ another kinematic variable. Since $q^2 < 0$, one defines instead the positive quantity $Q^2 = - q^2$, often referred to as a momentum transfer (squared) for the electron in the collision.
+
+The quantity of interest is differential cross sections, which describes how the scattering rate depends on all the kinematic variables discussed above.
+For real photons ($Q^2=0$), we divide the differential cross section into two terms
+\be
+\frac{d\sigma(\gamma p \to Vp)}{dt} = \frac{d\sigmap(\gamma p \to Vp)}{dt} + \frac{d\sigmam(\gamma p \to Vp)}{dt}
+\ee
+referred to as the ``natural'' and ``unnatural'' parity contributions, which are calculated separately and added together.
+In some cases, we also are interested in the total cross section
+\be
+\sigma(\gamma p \to V p) = \int_{t_{\rm min}}^{t_{\rm max}} dt \, \frac{d\sigma(\gamma p \to Vp)}{dt}
+\ee
+where $t_{\rm min}$ and $t_{\rm max}$ bracket the range of $t$ values consistent with energy and momentum conservation. This integration must be performed numerically.
+
+\subsection{Unnatural parity contribution}
+
+The unnatural parity amplitude is calculated as a pseudoscalar-exchange interaction involving $\pi^0$ and $\eta$ mesons, following Ref.~\cite{Othman:2023jzx}:
+\be \label{eq:sigVunnat}
+\frac{d \sigmam(\gamma p \to V p)}{d t} = \frac{ \alpha_{\rm em} |t|  (t-m_V^2)^2 |\mathcal{A}_V(t)|^2}{16 s^2} \, ,
+\ee
+in the high-energy limit $\sqrt{s} = W \gg m_p$. Here we have defined
+\be
+\mathcal{A}_V(t) =  \frac{1}{m_V} \sum_{\varphi=\pi^0, \eta} \frac{ g_{\varphi NN} g_{\varphi \gamma V} \mathcal{F}(t,\Lambda_{\varphi NN},m_\varphi) \mathcal{F}(t,\Lambda_{\varphi \gamma V},m_\varphi) }{ t-m_\varphi^2 } \, 
+\ee
+where the form factors
+\be \label{eq:pseudo_form}
+\mathcal{F}(t,\Lambda,m) = \frac{\Lambda^2 - m^2}{\Lambda^2 - t} \, ,
+\ee
+are introduced, with $\Lambda$ representing a cutoff scale, following Ref.~\cite{Friman:1995qm}. 
+
+These formulas depend on many inputs. 
+Kinematic variables $s,t$ are determined by the experiment, but there are many parameters that describe the model.
+Some parameters here are fixed since they are accurately measured from other means:
+\begin{itemize} 
+\item Vector meson masses ($m_V$): $m_{\rho^0}$, $m_{\omega}$, $m_{\phi}$.  
+\item Pseudoscalar meson masses ($m_\varphi$): $m_{\pi^0}$, $m_{\eta}$
+\item Electromagnetic fine structure constant $\alpha_{\rm em}$
+\item Pseudoscalar-photon-vector meson couplings $g_{\varphi \gamma V}$: These are determined relatively accurately from $V \to \varphi \gamma$ decays, e.g., $\rho^0 \to \pi^0 \gamma$. This is discussed in Ref.~\cite{Othman:2023jzx} and summarized in Table.~\ref{tab:g_params}.
+\end{itemize}
+
+\begin{center} 
+\begin{table}[b] 
+\setlength\tabcolsep{5pt}
+\begin{tabular}{| c | c | c | c | c|  c |} 
+\hline
+$g_{\pi \gamma \rho}$ & $g_{\eta \gamma \rho}$ & 
+$g_{\pi \gamma \omega}$ & $g_{\eta \gamma \omega}$ &
+$g_{\pi \gamma \phi}$ & $g_{\eta \gamma \phi}$ \\
+\hline
+$0.57 \pm 0.05$ &
+$1.22 \pm 0.04$ &
+$1.83 \pm 0.03$ &
+$0.35 \pm 0.02$ &
+$0.138 \pm 0.003$ &
+$0.704 \pm 0.007$ \\
+\hline
+\end{tabular}
+\caption{Pseudoscalar-photon-vector-meson couplings $g_{\varphi \gamma V}$ entering pseudoscalar-exchange amplitude, computed using inputs from~\cite{Patrignani:2016xqp}.
+\label{tab:g_params}}
+\end{table}
+\end{center}
+
+The remaining unknown parameters are to be determined by our fits:
+\begin{itemize}
+\item Pseudoscalar-nucleon couplings ($g_{\varphi NN}$): $g_{\pi NN}$ and $g_{\eta NN}$
+\item Form factor cut-offs: There are eight separate parameters that enter here
+\be \label{eq:cuts}
+\Lambda_{\pi NN} \, , \; \Lambda_{\eta NN} \, , \; 
+\Lambda_{\pi \gamma \omega} \, , \; \Lambda_{\eta \gamma \omega} \, , \;
+\Lambda_{\pi \gamma \phi} \, , \; \Lambda_{\eta \gamma \phi} \, , \;
+\Lambda_{\pi \gamma \rho^0} \, , \; \Lambda_{\eta \gamma \rho^0} \; .
+\ee
+\end{itemize}
+In total, there are 10 free parameters here to fit. All but $\Lambda_{\pi \gamma \rho^0} , \, \Lambda_{\eta \gamma \rho^0}$ were fit previously in prior work~\cite{Othman:2023jzx}.
+
+
+
+
+\subsection{Natural parity contribution}
+
+The natural parity amplitude is calculated an effective interaction known as pomeron ($\Pom$) exchange developed in Ref.~\cite{Ewerz:2013kda}.
+In Ref.~\cite{Othman:2023jzx}, this method was applied to calculate the natural parity differential cross section for vector-meson photoproduction:
+\bea
+\frac{d \sigmap (\gamma p \to V p)}{dt} &=& 
+\frac{\aem f_V^2}{8 m_V^2} \beta_{\Pom NN}^2 \left[a_{\Pom VV}^2 (m_V^2 - t)^2 + 2 a_{\Pom VV} b_{\Pom VV} m_V^2 + b_{\Pom VV}^2 \right] \notag \\
+&& \quad \times \; \left|F^{(\Pom)}_{pV}(t)\right|^2  
+\left( \frac{s}{s_0} \right)^{2 \alpha_\Pom(t) - 2} 
+\times \left\{ \begin{array}{cc} 
+9 & {\rm for} \; V = \rho^0 \\
+1 & {\rm for} \; V = \omega \\
+2 & {\rm for} \; V=\phi \end{array} \right. \, .
+\eea
+where
+\be
+F^{(\Pom)}_{pV}(t) = e^{B_V t/2} \, ,
+\ee
+with a different slope $B_V$ for each vector meson~\cite{Laget:1994ba}, and
+\be
+\alpha_\Pom(t) = 1 + \epsilon_\Pom + t/s_0 \, .
+\ee
+Fits to $pp$ and $p \bar{p}$ scattering data have determined~\cite{Nachtmann:2003ik}
+\be \label{eq:pom_params}
+\beta_{\Pom NN} = 1.87 \; \textrm{GeV}^{-1} \, , \quad \alpha_\Pom(0) = 1 + \epsilon_\Pom = 1.0808 \, , \quad s_0 = 4 \; {\rm GeV}^2 \, .
+\ee
+
+As above, some parameters will be fixed and some will be fit in our MCMC.
+The parameters to be fixed are:
+\begin{itemize} 
+\item Vector meson masses ($m_V$): $m_{\rho^0}$, $m_{\omega}$, $m_{\phi}$.  
+\item Electromagnetic fine structure constant $\alpha_{\rm em}$
+\item Vector meson decay constants $f_V$: These are determined relatively accurately from $V \to e^+ e^-$ decays, e.g., $\rho^0 \to e^+ e^-$. This is discussed in Ref.~\cite{Othman:2023jzx} and summarized in Table.~\ref{tab:f}.
+\item Pomeron parameters $\beta_{\Pom NN} = 1.87$ and $s_0 = 4 \; {\rm GeV}^2$. These values are motivated by other experiments, and for the most part their variation away from these values can be absorbed into other parameters which we do fit.
+\end{itemize}
+
+\begin{center} 
+\begin{table}[b] 
+\setlength\tabcolsep{5pt}
+\begin{tabular}{| c | c | c |} 
+\hline
+$f_\rho$ & $f_\omega$ & $f_\phi$ \\
+\hline
+$220 \pm 1 \; {\rm MeV}$ &
+$201 \pm 3 \; {\rm MeV}$ &
+$228 \pm 1 \; {\rm MeV}$ \\
+\hline
+\end{tabular}
+\caption{Vector meson decay constants using inputs from~\cite{Workman:2022ynf}.
+\label{tab:f}}
+\end{table}
+\end{center}
+
+The remaining unknown parameters are to be determined by our fits:
+\begin{itemize}
+\item Pomeron intercept parameter $\alpha_{\Pom}(0)$
+\item Form factor slopes $B_{\rho}$, $B_{\omega}$, $B_{\phi}$
+\item Pomeron-vector meson interactions ($a_{\Pom VV}, b_{\Pom VV}$): $a_{\Pom \rho \rho}, b_{\Pom \rho \rho}, a_{\Pom \omega \omega}, b_{\Pom \omega \omega}, a_{\Pom \phi \phi}, b_{\Pom \phi \phi}$.
+\end{itemize}
+In total, there are 10 (more) free parameters here to fit. All but $a_{\Pom \rho \rho}, b_{\Pom \rho \rho}, B_{\rho}$ were fit previously in prior work~\cite{Othman:2023jzx}.
+
+
+
+\section{Vector meson electroproduction model}
+\label{sec:theory}
+
+Here we consider the differential cross section formulas for
+\be
+\gamma^{*}(q)\;  p(p) \to V(q') \; p(p')  \label{eq:process_V3}
+\ee
+with a virtual photon where $Q^2 > 0$.
+For real photons ($Q^2=0$), the cross section only involved transversely polarized photons. 
+However, here the situation is more complicated because we must consider both transverse ($T$) and longitudinal ($L$) polarizations for virtual photons.
+We will have separate cross sections for both cases, each of which is expressed as a function of natural and unnatural parity amplitudes:
+\be 
+\frac{d\sigma_{T,L}(\gamma^* p \to V p)}{dt} = \frac{d\sigmap_{T,L}(\gamma^* p \to V p)}{dt} + \frac{d\sigmam_{T,L}(\gamma^* p \to V p)}{dt} \, .
+\ee
+Experimentally, sometimes the transverse and longitudinal cross sections are quoted separately, and sometimes they are combined together.
+
+The positive-parity cross sections from pomeron exchange are
+\bea 
+\frac{d \sigmap_T(\gamma^* p \to V p)}{dt} &=& 
+\frac{\aem f_V^2}{8 m_V^2} \beta_{\Pom NN}^2 \left( 1 + \frac{Q^2}{2W^2} \right)^2
+\notag \\
+&& \; \times \;  \Big\{a_{\Pom VV}^2 \big[(m_V^2 - t)^2 + Q^4 - 2 m_V^2 Q^2 \big]  + 2 a_{\Pom VV} b_{\Pom VV} (m_V^2 - Q^2) 
++ \; b_{\Pom VV}^2 \Big\}  
+\notag \\
+&& \; \times \; \left|F^{(\Pom)}_{pV}(t)\right|^2  
+\left( \frac{W^2}{s_0} \right)^{2 \alpha_\Pom(t) - 2} 
+\times \left\{ \begin{array}{cc} 
+9 & {\rm for} \; V = \rho^0 \\
+1 & {\rm for} \; V = \omega \\
+2 & {\rm for} \; V=\phi \end{array} \right. \, .
+\label{eq:sigma_trans_nat}\\
+\frac{d \sigmap_L(\gamma^* p \to V p)}{dt} &=& 
+\frac{\aem f_V^2}{2 m_V^2} \beta_{\Pom NN}^2 \left( 1 + \frac{Q^2}{2W^2} \right)^2 a_{\Pom VV}^2  Q^2 (m_V^2 - t) 
+\notag \\
+&& \; \times \; \left|F^{(\Pom)}_{pV}(t)\right|^2 \left( \frac{W^2}{s_0} \right)^{2 \alpha_\Pom(t) - 2} 
+\times \left\{ \begin{array}{cc} 
+9 & {\rm for} \; V = \rho^0 \\
+1 & {\rm for} \; V = \omega \\
+2 & {\rm for} \; V=\phi \end{array} \right. \, .
+\label{eq:sigma_long_nat}
+\eea
+The negative-parity cross sections from pseudoscalar exchange are
+\bea \label{eq:sigma_trans_unnat}
+\frac{d \sigmam_T(\gamma^* p \to V p)}{dt} &=&  \frac{\alpha_{\rm em} |t|}{16 W^2 (W^2 + Q^2)} \left|\mathcal{A}_V(t)\right|^2 \left( (t-m_V^2)^2 + Q^4 + 2m_V^2 Q^2 \right)\, , \\
+\label{eq:sigma_long_unnat}
+\frac{d \sigmam_L(\gamma^* p \to V p)}{dt} &=&  \frac{\alpha_{\rm em} t^2 Q^2}{4 W^2 (W^2 + Q^2)} \left|\mathcal{A}_V(t)\right|^2 \, . 
+\eea
+We retain only the leading terms in powers of $W$, assuming $W \gg m_p, m_B, \sqrt{|t|}$. 
+(We do not assume that $Q^2$ is small compared to $W^2$.)
+In the $Q^2 = 0$ limit, the transverse cross sections reduce to those for photoproduction given above, while the longitudinal cross sections vanish as expected.
+
+The formulas are more complicated (and there are twice as many) compared to Sec.~\ref{sec:theory} for real photons. 
+However, there are no extra parameters and all the parameters to be fit are the same as in the previous section.
+
+Lastly, in cases where the transverse and longitudinal cross sections are summed together, they are summed as follows as an effective virtual photon cross section
+\be \label{eq:virtual_phot_tot}
+\sigma(\gamma^* p \to V p) = \sigma_T(\gamma^* p \to V p) + \varepsilon \sigma_L(\gamma^* p \to V p)
+\ee
+where
+\be
+\varepsilon = \frac{2(1-y)}{ 1 + (1-y)^2 - 2 m_e^2 y^2/Q^2}
+\ee
+describes the relative effective flux of longitudinal over transverse photons produced by the recoiling electron beam.
+We also introduced a new kinematic variable $y$, which is the fraction of energy transferred by the recoiling electron, and can be written as
+\be
+y = \frac{W^2 - m_p^2 + Q^2}{2 m_p E_e}
+\ee
+where $E_e$ is the energy of the incoming electron beam incident upon the proton target at rest. See Ref.~\cite{Othman:2023jzx} for further details. Note that $W$ is still the center-of-mass energy of the photon-proton system (as in the photoproduction case), not the center-of-mass energy for the electron-proton system.
+
+\section{Data fitting}
+
+Table~\ref{tab:params} lists all the parameters of the phenomenological model. 
+\begin{itemize}
+\item Some parameters are fixed. Additional fixed quantities not shown were listed in Sec.~\ref{sec:theory}.
+\item Some parameters were previously fit in Ref.~\cite{Othman:2023jzx} from $\omega$-meson and $\phi$-meson photoproduction data. The fit values obtained therein are listed.
+\item Remaining parameters involving the $\rho$ meson have not been fit, which is the task for this work.
+\end{itemize}
+The table also lists the priors on the parameters we will assume in our MCMC simulation.
+For priors listed with a central value and error, this is taken to be a Gaussian prior with given mean and width.
+
+
+\begin{center} 
+\begin{table}[b] 
+\setlength\tabcolsep{5pt}
+\begin{tabular}{| c | c | c || c | c|  c |} 
+\hline
+parameter & prior & fit value~\cite{Othman:2023jzx} &
+parameter & prior & fit value~\cite{Othman:2023jzx}\\
+\hline
+% row 1
+$\beta_{\Pom NN}$ & $1.87 \; \textrm{GeV}^{-1}$ & fixed  &
+$g_{\pi NN}$ & $13.0 \pm 1.0$ & $14.0 \pm 0.3$ \\
+% row 2
+$\alpha_\Pom(0) $ & none &$1.091\pm0.007$ & 
+$g_{\eta NN}$ & $4.0 \pm 1.0$ & $4.1\pm 1.0$ \\
+% row 3
+$\alpha_\Pom^\prime(0) = s_0^{-1}$ & 0.25 GeV$^{-2}$ & fixed &
+$\Lambda_{\pi NN}/{\rm GeV}$ & $0.8 \pm 0.2$ &  $0.74^{+0.09}_{-0.07}$ \\
+% row 4
+$a_{\Pom \omega \omega}/{\rm GeV}^{-3}$ & \eqref{eq:pom_constraints} & $< 0.4$ & 
+$\Lambda_{\eta NN}/{\rm GeV}$ & $0.8 \pm 0.2$ & $0.7 \pm 0.3$ \\
+% row 5
+$b_{\Pom \omega \omega}/{\rm GeV}^{-1}$ & \eqref{eq:pom_constraints} & $7.4 \pm 0.5$ &
+$\Lambda_{\pi \gamma\omega}/{\rm GeV}$ & $0.8 \pm 0.2$ & $0.8 \pm 0.1$ \\
+% row 6
+$a_{\Pom \phi \phi}/{\rm GeV}^{-3}$ & \eqref{eq:pom_constraints}  & $0.9^{+0.3}_{-0.4}$&
+$\Lambda_{\eta \gamma\omega}/{\rm GeV}$ & $0.8 \pm 0.2$ & $0.8 \pm 0.2$ \\
+% row 7
+$b_{\Pom \phi \phi}/{\rm GeV}^{-3}$ & \eqref{eq:pom_constraints}  & $2.0^{+0.4}_{-0.3}$&
+$\Lambda_{\pi \gamma\phi}/{\rm GeV}$ & $0.8 \pm 0.2$ & $0.5^{+0.2}_{-0.1}$ \\
+% row 8 
+$a_{\Pom \rho \rho}/{\rm GeV}^{-3}$ & \eqref{eq:pom_constraints} & ? &
+$\Lambda_{\eta \gamma\phi}/{\rm GeV}$ & $0.8 \pm 0.2$ & $0.6^{+0.3}_{-0.2}$ \\
+% row 9 
+$b_{\Pom \rho \rho}/{\rm GeV}^{-3}$ & \eqref{eq:pom_constraints} & ?  &
+$\Lambda_{\pi \gamma\rho}/{\rm GeV}$ & $0.8 \pm 0.2$ & ?   \\
+% row 10 
+$B_\omega/{\rm GeV}^2$ & none & $7.4\pm 0.3$ &
+$\Lambda_{\eta \gamma\rho}/{\rm GeV}$ & $0.8 \pm 0.2$ & ?  \\
+% row 11 
+$B_\phi/{\rm GeV}^2$ & none &$3.1\pm0.2$ &
+ &  &  \\
+% row 12 
+$B_\rho/{\rm GeV}^2$ & none & ? &
+ &  & \\
+\hline
+\end{tabular}
+\caption{Summary of fixed and fitted parameters in our model. Uncertainties for fixed inputs are quoted where known, but are not propagated in our analysis. All hadron masses and widths, and $\aem$, are also fixed and are taken from \cite{Patrignani:2016xqp}. Fitted parameters are determined in our fit to experimental data, subject to a Gaussian prior. The quoted best-fit values include statistical uncertainties only.\label{tab:params}}
+\end{table}
+\end{center}
+
+For several Pomeron parameters, we adopt additional priors discussed in Ref.~\cite{Othman:2023jzx}.
+These considerations are derived from the optical theorem and requiring that the total cross section $\sigma(V p \to {\rm anything})$ is positive, i.e., that the probability for any vector meson $V$ to scatter with a proton cannot be negative.
+This requires
+\be \label{eq:pom_constraints}
+a_{\Pom VV} > 0 \; , \quad 
+b_{\Pom VV} + 2 m_V^2 a_{\Pom VV} > 0 \; .
+\ee
+
+Lastly, we also impose an additional constraint on the total $\gamma p$ scattering cross section, which has been measured experimentally.
+In our setup, this is calculated as
+\bea 
+\sigma_+^{(T)}(\gamma p \to {\rm all}) &=& 2\pi \alpha_{\rm em} \left( \frac{f_\rho^2}{m_\rho^2} \sigma_+^{(T)}(\rho^0 p \to {\rm all}) + \frac{f_\omega^2}{9 m_\omega^2} \sigma_+^{(T)}(\omega p \to {\rm all}) + \frac{2f_\phi^2}{9m_\phi^2} \sigma_+^{(T)}(\phi p \to {\rm all}) \right) \notag 
+\\
+&=& 6\pi \alpha_{\rm em} \beta_{\Pom NN}  \cos\left(\frac{\pi \epsilon_\Pom }{2} \right) \left( \frac{s}{s_0} \right)^{\epsilon_\Pom}
+\left( \frac{f_\rho^2}{m_\rho^2} b_{\Pom \rho \rho} + \frac{f_\omega^2}{9 m_\omega^2} b_{\Pom \omega \omega} + \frac{2f_\phi^2}{9m_\phi^2} b_{\Pom \phi \phi} \right) \label{eq:tot_gamma} \, ,
+\eea
+setting $q^2 = 0$ for a real photon, and assuming the transverse natural parity contribution dominates at high energy.
+The total photon-proton cross section has been measured by the H1~\cite{H1:1995hmw} and ZEUS~\cite{ZEUS:2001wan} collaborations to be
+\be
+\sigma(\gamma p \to {\rm all}) = \left\{ \begin{array}{ll} 
+165 \pm 2 \pm 11 \; \mu{\rm barn} & {\rm at} \; \sqrt{s} = 200 \; {\rm GeV} \; {\rm [H1]} \\
+174 \pm 1 \pm 13  \; \mu{\rm barn} & {\rm at} \; \sqrt{s} = 209 \; {\rm GeV} \; {\rm [ZEUS]} 
+\end{array}\right.
+\ee
+where the uncertainties represent statistical and systematic errors, respectively, which we will simply add in quadrature.
+
+New datasets to fit:
+\begin{itemize}
+\item $\rho$-meson electroproduction at Hera~\cite{H1:1999pji}. Data is for $\sigma(\gamma^* p \to \rho p)$ at different values of $Q^2$ and $W$ (Tables 11 \& 12). 
+The model prediction is computed as in Eq.~\eqref{eq:virtual_phot_tot}.
+\item Ballam et al.~\cite{Ballam:1972eq} data
+\end{itemize}
+
+\section{$X$-boson production}
+
+This section describes the production cross section for $X$-bosons. 
+
+\subsection{Vector meson dominance}
+
+Work in progress.
+
+\subsection{Cross sections}
+
+Work in progress.
+
+\bibliography{Bphoto}
+
+\end{document}

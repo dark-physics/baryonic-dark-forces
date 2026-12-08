@@ -1,0 +1,34 @@
+#: table_doi: 10.17182/hepdata.43496.v1/t10
+#: name: Table 10
+#: description: FOUR WAYS OF DEFINING AND EXTRACTING THE RHO0 CROSS SECTION FROM DIPION PHOTOPRODUCTION. ERRORS DO NOT INCLUDE MODEL UNCERTAINTIES. D(SIG)/D(T) IS GIVEN FOR T=0. SCHC MODEL.
+
+#: data_file: Table10.yaml
+#: keyword reactions: GAMMA P --> P RHO0
+#: keyword observables: DSIG/DT | SIG | SLOPE
+#: keyword plabs: 2.800E+00,9.300E+00
+#: keyword phrases: Exclusive | Integrated Cross Section | Cross Section | Single Differential Cross Section | Photoproduction
+#: keyword cmenergies: 2.476-4.281
+#: RE,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],2.476-4.281
+#: SYS,RES-DEF(RES=OMEGA,BACK=CORRECTED,C=BREIT-WIGNER FIT:SMALL BACKGROUND)//DECAY-BR(BRN=OMEGA --> PI+ PI0 PI-,BR=89 PCT),,
+P [GEV],SIG [MUB],error +,error -
+2.8,18.6,1.1,-1.1
+4.7,14.5,1.0,-1.0
+9.3,11.8,0.5,-0.5
+
+#: RE,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],2.476-4.281
+#: SYS,RES-DEF(RES=OMEGA,BACK=CORRECTED,C=BREIT-WIGNER FIT:SMALL BACKGROUND)//DECAY-BR(BRN=OMEGA --> PI+ PI0 PI-,BR=89 PCT),,
+P [GEV],D(SIG)/D(T) [MUB/GEV**2],error +,error -
+2.8,144.0,12.0,-12.0
+4.7,109.0,8.0,-8.0
+9.3,84.0,6.0,-6.0
+
+#: RE,GAMMA P --> RHO0 P
+#: SQRT(S) [GeV],2.476-4.281
+#: SYS,RES-DEF(RES=OMEGA,BACK=CORRECTED,C=BREIT-WIGNER FIT:SMALL BACKGROUND)//DECAY-BR(BRN=OMEGA --> PI+ PI0 PI-,BR=89 PCT),,
+P [GEV],SLOPE [1/GEV**2],error +,error -
+2.8,7.5,0.6,-0.6
+4.7,7.6,0.5,-0.5
+9.3,7.1,0.4,-0.4
+

@@ -1,0 +1,27 @@
+#: table_doi: 10.17182/hepdata.47139.v1/t5
+#: name: Table 5
+#: description: No description provided.
+#: data_file: Table5.yaml
+#: keyword reactions: E- P --> E- RHO0 P | GAMMA* P --> RHO0 P
+#: keyword observables: DSIG/DT
+#: keyword phrases: Exclusive | Single Differential Cross Section | Photoproduction | Electron production
+#: keyword cmenergies: 2.61
+#: Q2 [GeV^2],2.89
+#: RE,GAMMA* P --> RHO0 P
+#: SQRT(S) [GeV],2.61
+#: W [GeV],2.61
+#: SYS,NORMALIZED TO TOTAL E- P CROSS SECTION OF S. STERN ET AL., PR D12, 1884 (1974)
+-TP [GEV**2],D(SIG)/DT [MUB/GEV**2],error +,error -
+0.05,1.25,0.22,-0.22
+0.15,0.68,0.1,-0.1
+0.25,0.41,0.11,-0.11
+0.35,0.44,0.09,-0.09
+0.45,0.175,0.045,-0.045
+0.55,0.045,0.04,-0.04
+0.65,0.125,0.04,-0.04
+0.75,0.077,0.027,-0.027
+0.85,0.053,0.037,-0.037
+1.0,0.037,0.028,-0.028
+1.2,0.028,0.02,-0.02
+1.4,0.032,0.021,-0.021
+

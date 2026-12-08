@@ -110,6 +110,7 @@ m_omega = 0.78266 # GeV Updated
 m_rho = 0.77526  # GeV
 m_phi = 1.019461 # GeV
 m_pi = 0.1349770 # GeV
+m_pi_charged = 0.13957039 # GeV
 m_eta = 0.547862 # GeV
 
 Gamma_omega = 8.68e-3 # GeV Updated
@@ -218,36 +219,28 @@ def dsig_dt_rho_plus(W,t,params):
     if W < m_rho + mp:
         return 0.0
 
-    s = W**2
-    
-    # Changed to include rho meson and f2
-    a_P_rho_rho = params[18] 
-    b_P_rho_rho = params[17]
-    B_rho = params[19]
+    return _rho_production_plus(W, t, m_rho, params)
 
-    # Pomeron terms
-    alpha_P_0 = params[12]
-    s0 = 1/alpha_prime_P
-    alpha_P = alpha_P_0 + t / s0
-    exponent = 2*alpha_P - 2 
+@njit
+def _rho_natural_coefficients(s, t, params):
+    """Complex a,b coefficients including the common cross-section normalization."""
+    pomeron = (-1j * s * alpha_prime_P)**(params[12] + alpha_prime_P*t - 1)
+    a = params[18] * pomeron
+    b = params[17] * pomeron
+    if len(params) > 20:
+        reggeon = (-1j * s * alpha_prime_R_plus)**(params[22] + alpha_prime_R_plus*t - 1)
+        reggeon *= g_f2Rpp / (3 * M0 * beta_PNN)
+        a += params[20] * reggeon
+        b += params[21] * reggeon
+    scale = 3 * np.sqrt(units*alpha_EM/8) * f_rho * beta_PNN / m_rho
+    scale *= np.exp(params[19]*t/2)
+    return scale*a, scale*b
 
-    # Optional corrections from f2 exchange
-    a_f2_corr, b_f2_corr = f2_corr(params, s, t)
-    a_P_rho_rho_eff = a_P_rho_rho * (1 + a_f2_corr)
-    b_P_rho_rho_eff = b_P_rho_rho * (1 + b_f2_corr)
-    
-    prefactor = alpha_EM * f_rho**2 / m_rho**2 / 8 * 9
-    form_factor = np.exp(0.5*B_rho*t)
-    
-    term1 = np.abs(b_P_rho_rho_eff)**2
-    term2 = (m_rho**2 - t)**2 * np.abs(a_P_rho_rho_eff)**2
-    term3 = 2 * np.real(a_P_rho_rho_eff * np.conjugate(b_P_rho_rho_eff)) * m_rho**2
-    
-    factor_PVV = term1 + term2 + term3
-    
-    dsig_dt = prefactor * beta_PNN**2 * factor_PVV * form_factor**2 * (s/s0)**exponent
-    
-    return dsig_dt * units
+@njit
+def _rho_production_plus(W, t, mass, params):
+    a, b = _rho_natural_coefficients(W**2, t, params)
+    return (abs(b + mass**2*a)**2
+            + (-t)*(2*mass**2 - t)*abs(a)**2)
 
 @njit
 def dsig_dt_phi_plus(W,t,params):
@@ -339,6 +332,11 @@ def dsig_dt_rho_minus(W,t,params):
     if W < m_rho + mp:
         return 0.0
 
+    return _rho_production_minus(W, t, m_rho, params)
+
+@njit
+def _rho_production_minus(W, t, mass, params):
+
     s = W**2
     
     g_pi_NN = params[0]
@@ -357,7 +355,7 @@ def dsig_dt_rho_minus(W,t,params):
     A_rho_eta = g_eta_NN * g_eta_gam_rho * F(L_eta_NN,m_eta) * F(L_eta_gam_rho,m_eta) / (t - m_eta**2)
     A_tot = A_rho_pi + A_rho_eta
     
-    prefactor = - alpha_EM * t * (t - m_rho**2)**2 / (16 * m_rho**2 * (s - mp**2)**2 )
+    prefactor = - alpha_EM * t * (t - mass**2)**2 / (16 * m_rho**2 * (s - mp**2)**2 )
     
     dsig_dt = prefactor * np.abs(A_tot)**2
     
@@ -366,6 +364,38 @@ def dsig_dt_rho_minus(W,t,params):
 @np.vectorize(excluded=[2])
 def dsig_dt_rho(W,t,params):
     return dsig_dt_rho_plus(W,t,params) + dsig_dt_rho_minus(W,t,params)
+
+@njit
+def _rho_running_width(M, pole_width):
+    ratio_sq = (M**2 - 4*m_pi_charged**2) / (m_rho**2 - 4*m_pi_charged**2)
+    return pole_width * max(0.0, ratio_sq)**1.5 * (m_rho/M)**2
+
+@njit
+def dsig_dM_dt_rho_pipi(W, t, M, params, pole_width=Gamma_rho):
+    """Resonant real-photon d^2 sigma/(dM dt) in microbarn/GeV^3.
+
+    Scalar kinematics in GeV and GeV^2. The charged-pion channel saturates
+    the running width. Vary pole_width at fixed unit branching fraction
+    for the narrow-width check.
+    """
+    if pole_width <= 0:
+        raise ValueError("pole_width must be positive")
+    if M <= 2*m_pi_charged or W <= mp + M or t >= 0:
+        return 0.0
+
+    # At fixed recoil energy the largest M occurs for forward proton recoil.
+    photon_energy = (W**2 - mp**2) / (2*mp)
+    recoil_kinetic = -t / (2*mp)
+    recoil_momentum = np.sqrt(recoil_kinetic**2 - t)
+    mass_squared_max = t + 2*photon_energy*(-t)/(recoil_momentum + recoil_kinetic)
+    if M**2 > mass_squared_max:
+        return 0.0
+
+    width = _rho_running_width(M, pole_width)
+    denominator = (M**2 - m_rho**2)**2 + (M * width)**2
+    mass_density = 2 * M**2 * width / (np.pi * denominator)
+    production = _rho_production_plus(W, t, M, params) + _rho_production_minus(W, t, M, params)
+    return mass_density * production
 
 @np.vectorize(excluded=[2])
 def dsig_dt_omega(W,t,params):

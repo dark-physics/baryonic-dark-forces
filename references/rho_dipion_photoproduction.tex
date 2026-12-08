@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Br}{\mathcal B_{\pi\pi}}
+\newcommand{\Pom}{\mathbb P}
+\newcommand{\GeV}{\mathrm{GeV}}
+\newcommand{\dif}{\mathcal K}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Resonant charged-dipion photoproduction on the proton}\\[5pt]
+{\large Mass spectrum and normalization at fixed momentum transfer}
+\end{center}
+
+For a real, unpolarized photon, the resonant contribution to
+$\gamma(q)p(p)\to p(p')\pi^+(k_+)\pi^-(k_-)$, integrated over both pion decay
+angles, is
+\begin{equation}
+\boxed{\displaystyle
+\frac{\dd^2\sigma}{\dd M\,\dd t}=
+ \big[\dif_+(s,t,M)+\dif_-(s,t,M)\big]\,
+ \frac{2M^2}{\pi}\,
+ \frac{\Gamma_{\pi\pi}(M)}
+ {(M^2-m_\rho^2)^2+M^2\Gamma_{\rm tot}^2(M)} .}
+\label{eq:result}
+\end{equation}
+Here $P=k_++k_-$, $M=\sqrt{P^2}$, $s=W^2=(p+q)^2$ and
+$t=(p'-p)^2=(q-P)^2$. The kernels $\dif_\pm$ on page 2 are differential
+production cross sections for a spin-one final state of mass $M$. Only
+kinematically allowed $(s,t,M)$ contribute. With $\dif_\pm$ in
+$\mu{\rm b}/\GeV^2$, Eq.~\eqref{eq:result} is in $\mu{\rm b}/\GeV^3$.
+
+\section*{Decay tensor and three-body phase space}
+Let $J^\mu$ be the production amplitude with the outgoing vector index open.
+Use $g^{00}=1$, $d=k_+-k_-$ and the decay vertex $ig_{\rho\pi\pi}d^\mu$.
+The resonant amplitude, up to an overall phase, is
+\[
+ {\cal M}_3=J^\mu
+ \frac{-g_{\mu\nu}+P_\mu P_\nu/m_\rho^2}
+ {M^2-m_\rho^2+iM\Gamma_{\rm tot}(M)}\,g_{\rho\pi\pi}d^\nu .
+\]
+The equal charged-pion masses give $P\cdot d=0$. In the dipion rest frame
+$d=(0,2\boldsymbol k)$, $k=|\boldsymbol k|=\tfrac12\sqrt{M^2-4m_{\pi^\pm}^2}$.
+Using $\dd\Phi_2=k\,\dd\Omega/(16\pi^2 M)$ and
+$\langle k_i k_j\rangle=k^2\delta_{ij}/3$ gives
+\begin{align}
+ \int\dd\Phi_2\,g_{\rho\pi\pi}^2 d^\mu d^\nu
+ &=2M\Gamma_{\pi\pi}(M)
+   \left(-g^{\mu\nu}+\frac{P^\mu P^\nu}{M^2}\right),&
+ \Gamma_{\pi\pi}(M)&=\frac{g_{\rho\pi\pi}^2 k^3}{6\pi M^2}.
+ \label{eq:decay}
+\end{align}
+The projector sums the three produced vector polarizations. The width
+already includes the decay spin average. The initial photon and proton spin
+average is $1/4$ and belongs to $\dif_\pm$.
+Factorizing $\dd\Phi_3=\dd\Phi_2(p+q;p',P)\,\dd M^2/(2\pi)\,
+\dd\Phi_2(P;k_+,k_-)$ and using $\dd M^2=2M\,\dd M$ yields
+Eq.~\eqref{eq:result}. The distinguishable charged pions have unit symmetry factor.
+
+\paragraph{Width prescription.}
+The numerical calculation uses a pointlike decay vertex, a running imaginary
+part $M\Gamma_{\rm tot}(M)$, and a fixed real pole-mass parameter.
+We approximate $\Gamma_{\rm tot}=\Gamma_{\pi\pi}$ and set
+$m_{\pi^\pm}=0.13957039$, $m_\rho=0.77526$, $\Gamma_\rho=0.1474$
+in GeV. Equation~\eqref{eq:decay} at $M=m_\rho$ gives
+$g_{\rho\pi\pi}=5.94221$. Equivalently,
+$\Gamma_{\pi\pi}(M)=\Gamma_\rho[k(M)/k(m_\rho)]^3(m_\rho/M)^2$.
+The pole data fix the normalization. The continuation into the tails depends
+on the width prescription and the assumed off-shell production vertices.
+
+In \texttt{photoproductionmodel.py}, the scalar function
+\texttt{dsig\_dM\_dt\_rho\_pipi(W,t,M,params)} evaluates Eq.~\eqref{eq:result}.
+The optional argument \texttt{pole\_width} rescales both the decay coupling
+squared and the total width at fixed unit branching fraction.
+
+\newpage
+\section*{Production kernels from the project vertices}
+Take the real-photon vertices of Ben Othman, Jalooli and Tulin,
+Eqs.~(16)--(26), (31)--(33) \cite{bjt}, with the fitted $\rho^0$ couplings
+and coherent $f_2$ amplitude of the Python model. Evaluate the vertex momenta
+at $P^2=M^2$ and use the fitted $t$ form factors throughout. This specifies
+the off-shell extension without an additional function of $M$.
+
+\paragraph{Natural parity.}
+For the tensor vertex $2a\Gamma^{(0)}(P,-q)-b\Gamma^{(2)}(P,-q)$
+\cite{tensor}, let $z$ stand for either $a$ or $b$, and set
+\begin{equation}
+ z=z_{\Pom\rho\rho}
+ +\frac{g_{f_2 pp}\,z_{f_2\rho\rho}}{3M_0\beta_{\Pom NN}}\,
+ \frac{(-is\alpha'_{f_2})^{\alpha_{f_2}(t)-1}}
+      {(-is\alpha'_{\Pom})^{\alpha_{\Pom}(t)-1}} .
+\end{equation}
+Both trajectories are linear, $\alpha_j(t)=\alpha_j(0)+\alpha'_j t$.
+This is the relative Regge phase in \texttt{f2\_corr}.
+For clarity, the leading-$s$ polarization contraction can be done with a
+lightlike target direction $n$, $n\cdot P\simeq n\cdot q$, and real linear
+photon polarizations $\epsilon\cdot n=\epsilon\cdot q=0$. Up to a common
+factor, contracting the tensor vertex with $n^\kappa n^\lambda\epsilon^\nu$
+gives the vector $2a C^\mu+b B^\mu$, where
+\[
+ C^\mu=(q\cdot P)\epsilon^\mu-(P\cdot\epsilon)q^\mu,\qquad
+ B^\mu=\epsilon^\mu-\frac{P\cdot\epsilon}{n\cdot q}n^\mu .
+\]
+Both are transverse to $P$ to the accuracy retained. Using
+$2q\cdot P=M^2-t$ and $\langle(P\cdot\epsilon)^2\rangle_\gamma
+=|\boldsymbol P_\perp|^2/2\simeq -t/2$ gives
+$-4C^2=(M^2-t)^2$, $-B^2=1$, and
+$-4\langle C\cdot B\rangle_\gamma=2M^2$. The $\rho^0$ photon-mixing factor
+and fitted proton form factor then give
+\begin{equation}
+ \dif_+=\frac{9\alpha_{\rm em} f_\rho^2\beta_{\Pom NN}^2}{8m_\rho^2}
+ e^{B_\rho t}(s\alpha'_\Pom)^{2\alpha_\Pom(t)-2}
+ \left[|a|^2(M^2-t)^2+2M^2{\rm Re}(ab^*)+|b|^2\right].
+ \label{eq:nat}
+\end{equation}
+This retains the module's leading-$s$ approximation for natural exchange.
+Its accuracy can deteriorate at low $W$ and at large $M^2/s$ or $|t|/s$.
+
+\paragraph{Unnatural parity.}
+Define $F(t,\Lambda,m)=(\Lambda^2-m^2)/(\Lambda^2-t)$ and
+\[
+ A(t)=\frac{1}{m_\rho}
+ \sum_{h=\pi^0,\eta}
+ \frac{g_{hNN}g_{h\gamma\rho}
+ F(t,\Lambda_{hNN},m_h)F(t,\Lambda_{h\gamma\rho},m_h)}{t-m_h^2}.
+\]
+The current is $J_-^\mu=eA(t)\varepsilon^{\mu\nu\alpha\beta}
+\epsilon_\nu q_\alpha P_\beta\,\bar u(p')i\gamma_5u(p)$, up to phase.
+The spin-averaged nucleon trace gives $-t$, and the photon average and vector
+polarization sum give $(q\cdot P)^2$. The exact real-photon two-body flux
+therefore gives
+\begin{equation}
+ \dif_-=\frac{\alpha_{\rm em}(-t)(M^2-t)^2}{16(s-m_p^2)^2}|A(t)|^2 .
+ \label{eq:unnat}
+\end{equation}
+The notes approximate $(s-m_p^2)^2\simeq s^2$ and display the pomeron term
+alone in the natural sector. Equations~\eqref{eq:nat} and \eqref{eq:unnat}
+follow the Python conventions. Both $1/m_\rho$ coupling normalizations stay
+at their pole values. The neutral pion enters $A(t)$ only.
+
+\newpage
+\section*{Mass integration at fixed \(W,t\)}
+In the target frame define $\omega=(s-m_p^2)/(2m_p)$ and the recoil kinetic
+energy $T=-t/(2m_p)$. The recoil momentum is $p_R=\sqrt{T^2+2m_pT}$.
+The identity $P^2=(q+p-p')^2=t+2\omega(p_R\cos\theta_R-T)$, with
+$\theta_R$ measured from the photon, gives the fixed-$t$ mass endpoint
+\begin{equation}
+ M_{\max}^2(t)=t+2\omega(p_R-T).
+ \label{eq:max}
+\end{equation}
+Integrate from $2m_{\pi^\pm}$ up to the smaller of $W-m_p$ and
+$M_{\max}(t)$, assigning zero to an empty interval. This enforces both
+two-body angular limits for each mass.
+
+Write $x=M^2$, scale all widths by $\eta$, and fix
+$\Br=\Gamma_{\pi\pi}(m_\rho)/\Gamma_{\rm tot}(m_\rho)$. In the sense of
+distributions,
+\[
+ \frac{1}{\pi}
+ \frac{\sqrt{x}\,\eta\Gamma_{\pi\pi}(\sqrt{x})}
+ {(x-m_\rho^2)^2+x\eta^2\Gamma_{\rm tot}^2(\sqrt{x})}
+ \ \xrightarrow{\eta\to0^+}\ \Br\,\delta(x-m_\rho^2).
+\]
+For $m_\rho$ strictly inside the physical interval, the integral tends to
+$\Br\, [\dif_+(s,t,m_\rho)+\dif_-(s,t,m_\rho)]$. At the pole the two
+kernels reproduce \texttt{dsig\_dt\_rho\_plus} and
+\texttt{dsig\_dt\_rho\_minus} term by term. An interval that excludes the
+pole gives zero in this limit. At finite width both the kinematic truncation
+and the $M$ dependence of the production kernels affect the result.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$W$ & $t$ & $M_{\max}$ & on-shell $\dd\sigma/\dd t$ &
+\multicolumn{3}{c}{$\int\dd M\,\dd^2\sigma/(\dd M\,\dd t)$ / on-shell}\\
+\cmidrule(l){5-7}
+ & & & & $\eta=1$ & $10^{-2}$ & $10^{-4}$\\
+\midrule
+2.0 & $-0.05$ & 0.7811 & 47.86944 & 0.368652 & 0.955658 & 0.999554\\
+2.5 & $-0.15$ & 1.2868 & 27.78245 & 0.986833 & 1.000691 & 1.000007\\
+3.0 & $-0.20$ & 1.6900 & 21.16491 & 1.155939 & 1.002536 & 1.000025\\
+\bottomrule
+\end{tabular}
+\end{center}
+Energies are in GeV, $t$ in $\GeV^2$, and $\dd\sigma/\dd t$ in
+$\mu{\rm b}/\GeV^2$. Inputs are the printed 23-parameter chain mean in the
+MCMC scan output of \texttt{MCMC example omega phi rho data.ipynb}.
+The denominators were evaluated with the original on-shell Python routine.
+Direct quadrature in $M$ split around the pole and independent quadrature in
+$u=\arctan[(M^2-m_\rho^2)/(m_\rho\eta\Gamma_\rho)]$ agree to relative
+precision $10^{-8}$ or better at the tabulated points.
+
+At $W=2.5$, $t=-0.15$, the physical-width integral is $27.41664\,
+\mu{\rm b}/\GeV^2$. At $W=2.0$, $t=-0.05$, the endpoint is only
+$5.85$ MeV above the pole. Below the on-shell production threshold, at
+$W=1.65$, $t=-0.20$, the physical-width integral is
+$1.82744\,\mu{\rm b}/\GeV^2$ from the low-mass tail. The near-threshold
+production dynamics and the far off-shell tail carry
+additional uncertainty. The result describes the resonant channel alone.
+
+\begin{thebibliography}{9}\small
+\bibitem{bjt} S. Ben Othman, A. Jalooli and S. Tulin,
+\emph{Baryonic dark forces in electron-beam fixed-target experiments},
+\href{https://arxiv.org/abs/2311.00043}{arXiv:2311.00043}.
+\bibitem{tensor} C. Ewerz, M. Maniatis and O. Nachtmann,
+\emph{A model for soft high-energy scattering: tensor pomeron and vector odderon},
+\href{https://arxiv.org/abs/1309.3478}{arXiv:1309.3478}.
+\end{thebibliography}
+\end{document}
